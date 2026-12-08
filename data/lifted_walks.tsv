@@ -1,0 +1,101 @@
+instance	k	walks	min_len	max_len	distinct	self_avoiding	G_adjacent	Zk(1/phi)>=1	Zk(1/phi)	Zk(x_T)
+Z2_order_a_ainv_b_binv	1	4	2	4	True	True	True	True	1.055728	1.000000
+Z2_order_a_ainv_b_binv	2	16	4	8	True	True	True	True	1.114562	1.000000
+Z2_order_a_ainv_b_binv	3	64	6	12	True	True	True	True	1.176674	1.000000
+Z2_order_a_ainv_b_binv	4	256	8	16	True	True	True	True	1.242248	1.000000
+Z2_order_a_ainv_b_binv	5	1024	10	20	True	True	True	True	1.311476	1.000000
+Z2_order_a_ainv_b_binv	6	4096	12	24	True	True	True	True	1.384562	1.000000
+Z2_order_a_ainv_b_binv	7	16384	14	28	True	True	True	True	1.461721	1.000000
+Z2_order_a_ainv_b_binv	8	65536	16	32	True	True	True	True	1.543180	1.000000
+Z2_planar_order(4.8.8)	1	4	2	4	True	True	True	True	1.000000	0.942891
+Z2_planar_order(4.8.8)	2	16	4	8	True	True	True	True	1.000000	0.889043
+Z2_planar_order(4.8.8)	3	64	6	12	True	True	True	True	1.000000	0.838271
+Z2_planar_order(4.8.8)	4	256	8	16	True	True	True	True	1.000000	0.790398
+Z2_planar_order(4.8.8)	5	1024	10	20	True	True	True	True	1.000000	0.745259
+Z2_planar_order(4.8.8)	6	4096	12	24	True	True	True	True	1.000000	0.702698
+Z2_planar_order(4.8.8)	7	16384	14	28	True	True	True	True	1.000000	0.662568
+Z2_planar_order(4.8.8)	8	65536	16	32	True	True	True	True	1.000000	0.624729
+Z2_random_orders_seed1	1	4	2	4	True	True	True	True	1.055728	1.000000
+Z2_random_orders_seed1	2	16	4	8	True	True	True	True	1.085145	0.971445
+Z2_random_orders_seed1	3	64	6	12	True	True	True	True	1.100673	0.930244
+Z2_random_orders_seed1	4	256	8	16	True	True	True	True	1.100673	0.877119
+Z2_random_orders_seed1	5	1024	10	20	True	True	True	True	1.120162	0.842970
+Z2_random_orders_seed1	6	4096	12	24	True	True	True	True	1.149922	0.817817
+Z2_random_orders_seed1	7	16384	14	28	True	True	True	True	1.171646	0.786987
+Z2_random_orders_seed1	8	65536	16	32	True	True	True	True	1.199441	0.761098
+Z2_random_orders_seed2	1	4	2	4	True	True	True	True	1.000000	0.942891
+Z2_random_orders_seed2	2	16	4	8	True	True	True	True	1.000000	0.889043
+Z2_random_orders_seed2	3	64	6	12	True	True	True	True	1.000000	0.838271
+Z2_random_orders_seed2	4	256	8	16	True	True	True	True	1.005865	0.795359
+Z2_random_orders_seed2	5	1024	10	20	True	True	True	True	1.018980	0.760500
+Z2_random_orders_seed2	6	4096	12	24	True	True	True	True	1.045877	0.737654
+Z2_random_orders_seed2	7	16384	14	28	True	True	True	True	1.079557	0.719872
+Z2_random_orders_seed2	8	65536	16	32	True	True	True	True	1.083480	0.681451
+T4_order_a_A_b_B	1	4	2	4	True	True	True	True	1.055728	1.000000
+T4_order_a_A_b_B	2	16	4	8	True	True	True	True	1.114562	1.000000
+T4_order_a_A_b_B	3	64	6	12	True	True	True	True	1.176674	1.000000
+T4_order_a_A_b_B	4	256	8	16	True	True	True	True	1.242248	1.000000
+T4_order_a_A_b_B	5	1024	10	20	True	True	True	True	1.311476	1.000000
+T4_order_a_A_b_B	6	4096	12	24	True	True	True	True	1.384562	1.000000
+T4_order_a_A_b_B	7	16384	14	28	True	True	True	True	1.461721	1.000000
+T4_order_a_A_b_B	8	65536	16	32	True	True	True	True	1.543180	1.000000
+T4_order_a_b_A_B	1	4	2	4	True	True	True	True	1.000000	0.942891
+T4_order_a_b_A_B	2	16	4	8	True	True	True	True	1.000000	0.889043
+T4_order_a_b_A_B	3	64	6	12	True	True	True	True	1.000000	0.838271
+T4_order_a_b_A_B	4	256	8	16	True	True	True	True	1.000000	0.790398
+T4_order_a_b_A_B	5	1024	10	20	True	True	True	True	1.000000	0.745259
+T4_order_a_b_A_B	6	4096	12	24	True	True	True	True	1.000000	0.702698
+T4_order_a_b_A_B	7	16384	14	28	True	True	True	True	1.000000	0.662568
+T4_order_a_b_A_B	8	65536	16	32	True	True	True	True	1.000000	0.624729
+strip_M(ladder)	1	4	2	4	True	True	True	True	1.000000	0.942891
+strip_M(ladder)	2	16	4	8	True	True	True	True	1.000000	0.889043
+strip_M(ladder)	3	64	6	12	True	True	True	True	1.000000	0.838271
+strip_M(ladder)	4	256	8	16	True	True	True	True	1.000000	0.790398
+strip_M(ladder)	5	1024	10	20	True	True	True	True	1.000000	0.745259
+strip_M(ladder)	6	4096	12	24	True	True	True	True	1.000000	0.702698
+strip_M(ladder)	7	16384	14	28	True	True	True	True	1.000000	0.662568
+strip_M(ladder)	8	65536	16	32	True	True	True	True	1.000000	0.624729
+strip_M(ladder)	9	262144	18	36	True	True	True	True	1.000000	0.589052
+strip_M(ladder)	10	1048576	20	40	True	True	True	True	1.000000	0.555411
+strip_T(twisted_ladder)	1	4	2	4	True	True	True	True	1.055728	1.000000
+strip_T(twisted_ladder)	2	16	4	8	True	True	True	True	1.114562	1.000000
+strip_T(twisted_ladder)	3	64	6	12	True	True	True	True	1.176674	1.000000
+strip_T(twisted_ladder)	4	256	8	16	True	True	True	True	1.242248	1.000000
+strip_T(twisted_ladder)	5	1024	10	20	True	True	True	True	1.311476	1.000000
+strip_T(twisted_ladder)	6	4096	12	24	True	True	True	True	1.384562	1.000000
+strip_T(twisted_ladder)	7	16384	14	28	True	True	True	True	1.461721	1.000000
+strip_T(twisted_ladder)	8	65536	16	32	True	True	True	True	1.543180	1.000000
+strip_T(twisted_ladder)	9	262144	18	36	True	True	True	True	1.629181	1.000000
+strip_T(twisted_ladder)	10	1048576	20	40	True	True	True	True	1.719727	1.000000
+strip_MT_matching01	1	4	2	4	True	True	True	True	1.000000	0.942891
+strip_MT_matching01	2	16	4	8	True	True	True	True	1.055728	0.942891
+strip_MT_matching01	3	64	6	12	True	True	True	True	1.055728	0.889043
+strip_MT_matching01	4	256	8	16	True	True	True	True	1.114562	0.889043
+strip_MT_matching01	5	1024	10	20	True	True	True	True	1.114562	0.838271
+strip_MT_matching01	6	4096	12	24	True	True	True	True	1.176674	0.838271
+strip_MT_matching01	7	16384	14	28	True	True	True	True	1.176674	0.790398
+strip_MT_matching01	8	65536	16	32	True	True	True	True	1.242248	0.790398
+strip_MT_matching01	9	262144	18	36	True	True	True	True	1.242248	0.745259
+strip_MT_matching01	10	1048576	20	40	True	True	True	True	1.311476	0.745259
+strip_MMT_matching101	1	4	2	4	True	True	True	True	1.000000	0.942891
+strip_MMT_matching101	2	16	4	8	True	True	True	True	1.000000	0.889043
+strip_MMT_matching101	3	64	6	12	True	True	True	True	1.055728	0.889043
+strip_MMT_matching101	4	256	8	16	True	True	True	True	1.055728	0.838271
+strip_MMT_matching101	5	1024	10	20	True	True	True	True	1.055728	0.790398
+strip_MMT_matching101	6	4096	12	24	True	True	True	True	1.114562	0.790398
+strip_MMT_matching101	7	16384	14	28	True	True	True	True	1.114562	0.745259
+strip_MMT_matching101	8	65536	16	32	True	True	True	True	1.114562	0.702698
+strip_MMT_matching101	9	262144	18	36	True	True	True	True	1.176674	0.702698
+strip_MMT_matching101	10	1048576	20	40	True	True	True	True	1.176674	0.662568
+
+# summary: instance, all checks passed, min_k Zk(x_T)
+# Z2_order_a_ainv_b_binv True 1.000000
+# Z2_planar_order(4.8.8) True 0.624729
+# Z2_random_orders_seed1 True 0.761098
+# Z2_random_orders_seed2 True 0.681451
+# T4_order_a_A_b_B True 1.000000
+# T4_order_a_b_A_B True 0.624729
+# strip_M(ladder) True 0.555411
+# strip_T(twisted_ladder) True 1.000000
+# strip_MT_matching01 True 0.745259
+# strip_MMT_matching101 True 0.662568

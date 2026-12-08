@@ -1,0 +1,297 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Lad}{\mathrm{L}}
+\newcommand{\TL}{\mathrm{TL}}
+
+\title[Golden-mean bound for square replacements]{The golden-mean bound for square replacements of $2$-degenerate quartic graphs}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Replace every vertex of a loopless $4$-regular multigraph $H$ by a square, attaching the four edges at the vertex to the four corners in an arbitrary cyclic order; the result is a cubic graph $G$. If every nonempty finite subgraph of $H$ has a vertex of degree at most two, we show that the number $\sigma_n(v)$ of $n$-step self-avoiding walks from any vertex $v$ of $G$ satisfies $\limsup_n\sigma_n(v)^{1/n}\ge\phi=\frac12(1+\sqrt5)$, so that the connective constant of $G$ is at least $\phi$ whenever $G$ is quasi-transitive, with equality for the ladder. The proof orients $H$ acyclically with out-degree at least two and lifts directed paths of $H$ to self-avoiding walks of $G$, summing over the at least two exits at each square. If the two incoming edges at every vertex of in-degree two meet the square at opposite corners, the bound improves to $\sqrt{1+\sqrt3}$. For periodic strips of squares, where $H$ is the doubled line, we determine the connective constant exactly as $1/r$, where $[r^2(1+r)^2]^m[2r^2(1+r^2)]^t=1$ and $m$ and $t$ count the two kinds of squares in a period. For vertex-transitive $G$, the bound $\mu(G)\ge\phi$ also follows from a proposition of Grimmett and Li whenever $\mu(H)\ge\phi^3/2$, which holds in all the examples we discuss that are transitive and not two-ended (the two-ended ones, the ladder and the twisted ladder, are covered by a theorem of Georgakopoulos and Wendland); whether some transitive $G$ is reached only by the present criterion remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G=(V,E)$ be an infinite, connected, locally finite graph and let $\sigma_n(v)$ be the number of $n$-step self-avoiding walks (SAWs) of $G$ starting at $v\in V$. If $G$ is quasi-transitive, the limit $\mu(G)=\lim_{n\to\infty}\sigma_n(v)^{1/n}$ exists and does not depend on $v$ (Hammersley~\cite{Ham57}; see~\cite[Theorem~3.1]{GL15}); it is the connective constant of $G$. Write $\phi=\frac12(1+\sqrt5)$ for the golden mean. Grimmett and Li asked~\cite[Question~1.1]{GL20} (the question is also asked in~\cite[Example~4.2]{GL14}, and Grimmett and Li attribute it to~\cite{GL15}; see also~\cite[Question~3.4]{GL19}) whether every infinite, connected, vertex-transitive, simple cubic graph $G$ satisfies $\mu(G)\ge\phi$. They proved this when $G$ has a transitive graph height function, is the Cayley graph of the Grigorchuk group, is topologically locally finite planar, or is a two-ended Cayley graph of a finitely presented group~\cite[Theorem~1.2]{GL20}; Georgakopoulos and Wendland proved it for all two-ended vertex-transitive graphs~\cite[Theorem~1.3]{GW23}, and Grimmett proved it for the Cayley graphs of all general Grigorchuk groups~\cite[Theorem~1.2]{Gri26}. For transitive cubic graphs of girth $4$ the general lower bound is $12^{1/6}\approx1.513$~\cite[Theorem~7.2]{GL20}. The general question is open~\cite{Gri26}.
+
+\subsection*{Square replacements}
+Let $H$ be a connected, loopless, $4$-regular multigraph. A \emph{port} of $H$ is a pair $(v,e)$ with $e$ an edge incident to $v$; each vertex has four ports, and parallel edges give different ports. Choose for every vertex $v$ a cyclic order of its four ports. The \emph{square replacement} $G$ has the ports as vertices; the ports of $v$ form a $4$-cycle $S_v$ (the \emph{square} of $v$) in the chosen order, and for every edge $e=uv$ of $H$ the ports $(u,e)$ and $(v,e)$ are joined by an \emph{external} edge. Then $G$ is connected and cubic, and it is simple: external edges join different squares because $H$ is loopless, and two external edges join different pairs of ports. Two ports of the same square are \emph{adjacent} or \emph{opposite} in $S_v$. These graphs generalize the Fisher graphs of~\cite[Section~7]{GL20}, in which $H$ is vertex-transitive and the cyclic orders are transported from one vertex by automorphisms of $H$; by~\cite[Lemma~7.6 and the proof of Theorem~7.2]{GL20} every vertex-transitive cubic graph of girth $4$ other than the ladder is of this form, with $H$ vertex-transitive.
+
+We say that $H$ is \emph{$2$-degenerate} if every nonempty finite subgraph $F$ of $H$ (with edges counted with multiplicity) has a vertex of degree at most two in $F$. Such an $H$ is infinite. Examples are $\Z^2$ (the lexicographically largest vertex of $F$ has at most the two neighbours $v-e_1,v-e_2$ in $F$), the $4$-regular tree, and the doubled line.
+
+\begin{theorem}\label{thm:main}
+Let $H$ be a connected, loopless, $4$-regular, $2$-degenerate multigraph and let $G$ be a square replacement of $H$. Then
+\[
+ \limsup_{n\to\infty}\sigma_n(v)^{1/n}\ge\phi\qquad\text{for every vertex $v$ of $G$.}
+\]
+In particular $\mu(G)\ge\phi$ whenever $G$ is quasi-transitive. The bound is attained by the ladder.
+\end{theorem}
+
+The hypothesis is equivalent to the existence of an acyclic orientation of $H$ with in-degree at most two at every vertex (Lemma~\ref{lem:orient}). A second condition on such an orientation improves the constant.
+
+\begin{theorem}\label{thm:opposite}
+Let $H$ be a connected, loopless, $4$-regular multigraph and $G$ a square replacement of $H$, and suppose that $H$ has an acyclic orientation in which every vertex has in-degree at most two and, at every vertex of in-degree two, the ports of the two incoming edges are opposite in its square. Then $\limsup_n\sigma_n(v)^{1/n}\ge\sqrt{1+\sqrt3}\approx1.6529$ for every vertex $v$ of $G$.
+\end{theorem}
+
+The constant is attained by the twisted ladder (Theorem~\ref{thm:strips} and Example~\ref{ex:transitive}(1)).
+
+\subsection*{Square strips}
+Let $H$ be the doubled line: vertex set $\Z$, with two parallel edges between $i$ and $i+1$. In a square replacement, the square $S_i$ is called cell $i$; its two ports on the edges to $i-1$ are its \emph{left} ports and the other two its \emph{right} ports. If the left ports of a cell are adjacent, so are its right ports, and the cell has type M; otherwise both pairs are opposite and the cell has type T. Such a $G$ is a \emph{square strip}. It is \emph{$p$-periodic} if it has an automorphism $\tau$ mapping cell $i$ onto cell $i+p$ and left ports to left ports, for every $i$; then $G$ is quasi-transitive. Put
+\[
+ P_M(x)=x^2(1+x)^2,\qquad P_T(x)=2x^2(1+x^2).
+\]
+
+\begin{theorem}\label{thm:strips}
+Let $G$ be a $p$-periodic square strip, and let $m$ and $t$ be the numbers of cells of type M and T among cells $0,\dots,p-1$. Then $\mu(G)=1/r$, where $r$ is the unique solution in $(0,1)$ of
+\[
+ P_M(r)^m\,P_T(r)^t=1 .
+\]
+In particular $\mu(G)\ge\phi$, with equality if and only if $t=0$. The strips with $t=0$ are the ladder $\Lad$, and the strips with $m=0$ are the twisted ladder $\TL$ of~\cite[Figure~5.2]{GL20}, with $\mu(\TL)=\sqrt{1+\sqrt3}$.
+\end{theorem}
+
+\subsection*{What was known and what is new}
+The value $\mu(\Lad)=\phi$ is classical (\cite[p.~184]{AJ90}; see~\cite[\S4.1, item~B]{GL20}), and $\mu(\TL)=\sqrt{1+\sqrt3}$ is due to Grimmett and Li~\cite[\S4.1, item~C]{GL20}, by the same counting of eastward walks that underlies the lower bound in Theorem~\ref{thm:strips}. For a general class of one-dimensional lattices, Alm and Janson~\cite{AJ90} express the connective constant through the eigenvalues of a generating matrix; Theorem~\ref{thm:strips} gives closed forms for all periodic square strips, and uses the bridge theorem of Grimmett and Li~\cite[Theorem~4.3]{GL18} for the upper bound. The equivalence in Lemma~\ref{lem:orient} is the classical ordering characterization of degeneracy (Lick and White~\cite[Proposition~1]{LW70}) combined with a compactness argument. For a square replacement of a vertex-transitive $H$, Grimmett and Li proved $\mu(G)^3\ge2\mu(H)$~\cite[Proposition~7.4(b)]{GL20}, by bounding the weight of every passage through a square below by that of the worst exit; this gives $\mu(G)\ge\phi$ exactly when $\mu(H)\ge\phi^3/2=1+\frac{\sqrt5}2\approx2.118$, while the orientation of Lemma~\ref{lem:orient} yields only $\mu(H)\ge2$ and hence $\mu(G)\ge4^{1/3}\approx1.587$. For replacements of the vertices of a quasi-transitive cubic graph by symmetric three-port gadgets, Grant and Li~\cite{GrantLi26} prove an exact relation between the two connective constants, extending the relation for triangles~\cite[Proposition~7.4(a)]{GL20}; in a square replacement the replaced vertices have degree four. New here are Theorems~\ref{thm:main} and~\ref{thm:opposite}, which need neither symmetry of $H$ nor any information on $\mu(H)$, and which gain over~\cite[Proposition~7.4(b)]{GL20} by summing over the at least two exits available at each square, at most one of them opposite; and Theorem~\ref{thm:strips} for strips containing cells of both types, which are quasi-transitive but not transitive. For vertex-transitive $G$, Theorem~\ref{thm:main} gives information beyond~\cite[Proposition~7.4(b)]{GL20} and~\cite[Theorem~1.3]{GW23} only if $\mu(H)<\phi^3/2$ and $G$ is not two-ended. Parts (a), (c) and (d) of~\cite[Theorem~3.1]{GL20} also apply to quasi-transitive cubic graphs and need no symmetry of the function $h$ they use; they map each eastward SAW of the ladder to one SAW of $G$ by a deterministic rule, whereas Lemma~\ref{lem:lift} sums over several exits with weights, and we do not know whether~\cite[Theorem~3.1(c)]{GL20} covers all square replacements of $2$-degenerate $H$ (see Question~2 below). In every transitive example of Section~\ref{sec:transitive} that is not two-ended, including a cubic Cayley graph of a virtually abelian group with finite abelianization, $\mu(H)\ge\phi^3/2$ holds; for the two-ended examples $\Lad$ and $\TL$, $H$ is the doubled line with $\mu(H)=2<\phi^3/2$, and~\cite[Theorem~1.3]{GW23} applies. So in all these examples the conclusion $\mu(G)\ge\phi$ was already available; whether a transitive example that is not two-ended and has $\mu(H)<\phi^3/2$ exists is Question~2 below.
+
+Section~\ref{sec:orient} proves the orientation lemma, Section~\ref{sec:lift} proves Theorems~\ref{thm:main} and~\ref{thm:opposite}, Section~\ref{sec:transitive} compares them with~\cite{GL20} on transitive graphs, and Section~\ref{sec:strips} proves Theorem~\ref{thm:strips}.
+
+\section{Orientations}\label{sec:orient}
+
+\begin{lemma}\label{lem:orient}
+A connected loopless $4$-regular multigraph $H$ is $2$-degenerate if and only if it has an acyclic orientation in which every vertex has in-degree at most two, equivalently out-degree at least two.
+\end{lemma}
+
+\begin{proof}
+Suppose $H$ has such an orientation and let $F$ be a nonempty finite subgraph. The orientation restricted to $F$ is acyclic, so $F$ has a vertex $s$ with no outgoing edge in $F$. Every edge of $F$ at $s$ is then incoming at $s$, so the degree of $s$ in $F$ is at most the in-degree of $s$ in $H$, which is at most two.
+
+Conversely, suppose $H$ is $2$-degenerate. Let $B$ be a finite induced subgraph. Remove from $B$, one at a time, a vertex whose degree in the remaining graph is at most two, which exists by hypothesis, and orient the remaining edges at it towards it. Every edge of $B$ is oriented towards the endpoint removed first, so removal times decrease strictly along directed paths and the orientation is acyclic; the in-degree of a vertex is its degree at the moment of its removal, hence at most two. (For finite simple graphs this removal order is~\cite[Proposition~1]{LW70}.) Since $H$ is connected and locally finite, it is countable; let $B_1\subset B_2\subset\cdots$ be finite induced subgraphs exhausting $H$ (for instance balls about a fixed vertex), and orient each $B_j$ as above. Enumerate the edges of $H$. Each edge lies in $B_j$ for all large $j$ and has two possible orientations, so a diagonal argument gives a subsequence along which the orientation of every edge is eventually constant; let $o$ be the limit orientation of $H$. A vertex of in-degree at least three in $o$, or a directed cycle in $o$, involves finitely many edges, and on these $o$ agrees with the orientation of some $B_j$ in the subsequence, which has neither. Hence $o$ is acyclic with in-degree at most two. As $H$ is $4$-regular, in-degree at most two is the same as out-degree at least two.
+\end{proof}
+
+\section{Lifted walks}\label{sec:lift}
+
+Fix an acyclic orientation of $H$ with in-degree at most two. A port $(v,e)$ is an \emph{arrival port} if $e$ is oriented towards $v$. Let
+\[
+ A(x)=x^2+x^4,\qquad O(x)=2x^3 .
+\]
+In a square, an adjacent port is reached from a given port along two simple arcs, of lengths $1$ and $3$, and an opposite port along two simple arcs of length $2$. Including the external edge that follows, an exit through an adjacent port contributes $A(x)$ and an exit through the opposite port contributes $O(x)$.
+
+Let $p_0$ be an arrival port. Define sets $W_k$ of walks in $G$ from $p_0$ as follows. $W_0$ consists of the walk of length $0$ at $p_0$. Given $w\in W_k$ ending at an arrival port $p=(v,e)$, and given an outgoing edge $f=vv'$ at $v$ and one of the two simple arcs of $S_v$ from $p$ to $(v,f)$, extend $w$ by the arc (without its first vertex $p$) followed by the external edge to $(v',f)$; since $f$ is oriented from $v$ to $v'$, the new endpoint is an arrival port. $W_{k+1}$ is the set of all such extensions of all $w\in W_k$. Let $Z_k(x)=\sum_{w\in W_k}x^{|w|}$.
+
+\begin{lemma}\label{lem:lift}
+\begin{enumerate}
+\item Every $w\in W_k$ is a SAW of $G$ that uses exactly $k$ external edges. It visits the squares of the vertices $v_0,v_1,\dots,v_k$ of a directed path of $H$, meets each $S_{v_i}$ with $i<k$ in one simple arc, and meets $S_{v_k}$ only in its endpoint.
+\item The construction defines an injection: distinct choices give distinct walks, and $W_k\cap W_l=\emptyset$ for $k\ne l$.
+\item For $0<x\le1$, $Z_{k+1}(x)\ge\big(A(x)+O(x)\big)Z_k(x)=x^2(1+x)^2Z_k(x)$.
+\item If at every vertex of in-degree two the two incoming ports are opposite, then $Z_{k+1}(x)\ge2A(x)Z_k(x)$ for $0<x\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By induction on $k$ the description holds, with consecutive vertices of $w$ adjacent in $G$. The vertices $v_0,\dots,v_k$ of a directed path in an acyclic orientation are distinct, the squares of distinct vertices are disjoint, and the arcs are simple; hence $w$ has no repeated vertex. The external edges of $w$ are exactly the $k$ crossings.
+
+(2) The number of external edges of a walk is determined by the walk, so $W_k\cap W_l=\emptyset$ for $k\neq l$. Let two different sequences of choices produce walks $w,w'\in W_k$, and consider the first square $S_{v_i}$, $i<k$, at which the choices differ; both walks enter it at the same port $p$ after the same initial segment, and both leave it by an external edge. If they choose different arcs to the same exit port, their next vertices differ, the two arcs leaving $p$ in opposite directions. If they choose different exit ports, follow the two arcs from $p$ until they first differ: either they move to different vertices of $S_{v_i}$, or one of them reaches its exit port and next takes the external edge while the other continues in the square. In each case $w\neq w'$.
+
+(3) Let $p=(v,e)$ be the endpoint of $w\in W_k$. Since $e$ is incoming at $v$ and $v$ has in-degree at most two, at least two of the other three ports of $S_v$ lie on outgoing edges. Of those three ports two are adjacent to $p$ and one is opposite, so the set of exits contains at least two ports, at most one of them opposite. Its total weight is therefore at least $\min\{2A,A+O\}=A+O$, because $A-O=x^2(1-x)^2\ge0$. Summing $x^{|w|}$ times the weight of the exits over $w\in W_k$, and using (2), gives the inequality; and $A+O=x^2+2x^3+x^4=x^2(1+x)^2$.
+
+(4) If $v$ has in-degree two, the other incoming port is opposite $p$, so the exits are the two ports adjacent to $p$, of weight $2A$; if $v$ has in-degree one, all three other ports are exits, of weight $2A+O\ge2A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:opposite}]
+Fix an orientation as in Lemma~\ref{lem:orient} (for Theorem~\ref{thm:opposite}, the given one). Since $x=1/\phi$ satisfies $x^2+x=1$, we have $x(1+x)=1$ and $A(1/\phi)+O(1/\phi)=1$. Let $q=(v,e)$ be any vertex of $G$. If $q$ is an arrival port, Lemma~\ref{lem:lift}(3) gives $Z_k(1/\phi)\ge1$ for all $k$, so by Lemma~\ref{lem:lift}(1),(2)
+\[
+ \sum_{n\ge0}\sigma_n(q)\,\phi^{-n}\ \ge\ \sum_{k\ge0}Z_k(1/\phi)=\infty .
+\]
+Otherwise $e=vv'$ is oriented from $v$ to $v'$ and $q'=(v',e)$ is an arrival port. A walk of $\bigcup_kW_k$ started at $q'$ visits only squares of vertices reachable from $v'$ by directed paths, and $v$ is not among them since the orientation is acyclic; so prefixing $q$ turns these walks into distinct SAWs from $q$, and $\sum_n\sigma_n(q)\phi^{-n}\ge\phi^{-1}\sum_kZ_k(1/\phi)=\infty$. In both cases the power series $\sum_n\sigma_n(q)x^n$ diverges at $x=1/\phi$, so its radius of convergence is at most $1/\phi$, and by the Cauchy--Hadamard formula $\limsup_n\sigma_n(q)^{1/n}\ge\phi$. If $G$ is quasi-transitive, this limsup is the limit $\mu(G)$~\cite{Ham57},~\cite[Theorem~3.1]{GL15}. The ladder is the square replacement of the doubled line with all cells of type M (Section~\ref{sec:strips}), and $\mu(\Lad)=\phi$~\cite[\S4.1, item~B]{GL20}; this also follows from Theorem~\ref{thm:strips}.
+
+For Theorem~\ref{thm:opposite}, let $x_T\in(0,1)$ solve $2A(x_T)=1$, that is $2u^2+2u=1$ with $u=x_T^2$, so $u=(\sqrt3-1)/2$ and $1/x_T=\sqrt{2/(\sqrt3-1)}=\sqrt{1+\sqrt3}$. Lemma~\ref{lem:lift}(4) gives $Z_k(x_T)\ge1$ for all $k$, and the same argument applies.
+\end{proof}
+
+\begin{remark}\label{rem:lift-cert}
+The program \texttt{code/lifted\_walks.py} builds the square replacements of $\Z^2$ (with two fixed port orders and with independently random port orders at every vertex), of the $4$-regular tree and of several strips, all oriented by a height function, generates every walk of $W_k$ for $k\le8$ (for strips $k\le10$), and checks that each is a SAW of $G$, that they are pairwise distinct, and that $Z_k(1/\phi)\ge1$, evaluating $Z_k(1/\phi)$ exactly in $\mathbb Q(\sqrt5)$; the output is \texttt{data/lifted\_walks.tsv}. In the cases satisfying the hypothesis of Theorem~\ref{thm:opposite} it also records $Z_k(x_T)=1$ to the printed precision. The identities $A\pm O=x^2(1\pm x)^2$, the values $A(1/\phi)=5-2\sqrt5\approx0.528$, $O(1/\phi)=2\sqrt5-4\approx0.472$ and $2A(1/\phi)=10-4\sqrt5\approx1.056$, and the value $\sqrt{1+\sqrt3}=1.65289165\ldots$ are checked in \texttt{code/algebra.py}, with output \texttt{data/algebra.txt}.
+\end{remark}
+
+\section{Transitive square replacements}\label{sec:transitive}
+
+\begin{lemma}[essentially {\cite[proof of Theorem~7.2]{GL20}}]\label{lem:transitive}
+Let $G$ be a vertex-transitive square replacement of $H$ other than the ladder. Then $H$ is vertex-transitive, the stabilizer of each vertex $v$ in $\mathrm{Aut}(H)$ acts transitively on the four ports of $v$, and $\mu(G)^3\ge2\mu(H)$.
+\end{lemma}
+
+\begin{proof}
+$G$ has no triangles (a triangle would need two external edges at one port, or a triangle in a square), and its squares are $4$-cycles, so $G$ has girth $4$. By~\cite[Lemma~7.6]{GL20} every vertex of $G$ lies in exactly one quadrilateral, which is therefore its square. Automorphisms of $G$ thus permute the squares and induce automorphisms of $H$; an automorphism of $G$ mapping a port of $S_v$ to another port of $S_v$ fixes $v$, and one mapping a port of $S_v$ into $S_w$ maps $v$ to $w$. This gives the first two assertions. Choosing for each vertex $x$ of $H$ an automorphism $\alpha_x$ of $G$ with $\alpha_x(S_v)=S_x$ exhibits $G$ as a Fisher graph of $H$ in the sense of~\cite[Section~7]{GL20} (compare the proof of~\cite[Theorem~7.2]{GL20}), and~\cite[Proposition~7.4(b)]{GL20} with $d=4$ gives $2/\mu(G)^3\le1/\mu(H)$.
+\end{proof}
+
+Only the transitivity of the stabilizers on ports is not stated explicitly in~\cite{GL20}. The graph $H$ may have parallel edges, as for the twisted ladder; \cite[Proposition~7.4]{GL20} is stated for transitive graphs that need not be simple, so it applies to such $H$.
+
+\begin{remark}\label{rem:compare}
+Under the hypothesis of Theorem~\ref{thm:main}, the at least $2^n$ directed paths of length $n$ from a vertex of $H$ are SAWs, so $\mu(H)\ge2$; and $\mu(H)\ge\sqrt3$ for every vertex-transitive $4$-regular $H$~\cite[Theorem~4.1]{GL15}. With Lemma~\ref{lem:transitive} these give $\mu(G)\ge4^{1/3}\approx1.587$ and $\mu(G)\ge12^{1/6}\approx1.513$, the latter being~\cite[Theorem~7.2]{GL20}. Lemma~\ref{lem:transitive} gives $\mu(G)\ge\phi$ as soon as $\mu(H)\ge\phi^3/2=1+\frac{\sqrt5}2\approx2.118$. The proof of~\cite[Proposition~7.4(b)]{GL20} replaces the weight of each passage through a square by the smallest exit weight $O(x)$ and counts continuations in $H$; the proof of Theorem~\ref{thm:main} restricts to directed continuations but keeps all of their exits. The constants are computed in \texttt{code/algebra.py}.
+\end{remark}
+
+\begin{example}\label{ex:transitive}
+The following vertex-transitive graphs satisfy the hypothesis of Theorem~\ref{thm:main}.
+\begin{enumerate}
+\item The ladder $\Lad$ and the twisted ladder $\TL$ are the square strips with all cells of type M and of type T (Section~\ref{sec:strips}); $\mu(\Lad)=\phi$ and $\mu(\TL)=\sqrt{1+\sqrt3}$~\cite[\S4.1, items~B,~C]{GL20}. Both are two-ended, so~\cite[Theorem~1.3]{GW23} applies as well. $\TL$ satisfies the hypothesis of Theorem~\ref{thm:opposite} with the edges oriented from cell $i$ to cell $i+1$.
+\item The square replacement of $\Z^2$ with the planar port order $(+e_1,+e_2,-e_1,-e_2)$ is the Archimedean lattice $[4,8,8]$, with $\mu>\phi$ (\cite[Example~4.2]{GL14}; see~\cite[\S4.1, item~E]{GL20}). Oriented towards decreasing $x+y$, the incoming ports $+e_1,+e_2$ are adjacent, every arrival has one adjacent and one opposite exit, and the lifted walks give exactly $Z_k(1/\phi)=1$.
+\item All square replacements of the $4$-regular tree $T_4$ are isomorphic, since automorphisms of $T_4$ permute the neighbours of each vertex arbitrarily; the resulting graph is the Cayley graph of $\langle a,b,c\mid a^2,b^2,c^2,(ac)^2\rangle$ of~\cite[\S4.1, item~M]{GL20}, and its connective constant $1.89932\ldots$ is the upper bound of~\cite[Theorem~7.2]{GL20}, attained there. Thus within the class of Theorem~\ref{thm:main} both the lower bound $\phi$ and the upper bound for girth $4$ are attained.
+\item Label each port of $\Z^2$ by the direction $\pm e_1,\pm e_2$ of its edge, and let $G$ be the square replacement of $\Z^2$ in which every square has the cyclic order $(+e_1,-e_1,+e_2,-e_2)$. The maps $(x,\pm e_j)\mapsto(gx+s,\pm ge_j)$ with $s\in\Z^2$ and $g\in V_4=\{\pm I,\pm S\}$, where $S$ exchanges the coordinates, preserve this cyclic order up to rotation and reflection and preserve the external edges, so they are automorphisms of $G$. The subgroup $V_4$ fixing the origin acts simply transitively on the four ports of the origin, so $\Z^2\rtimes V_4$ acts regularly on the vertices of $G$, and, by Sabidussi's theorem (a graph admitting a regular group of automorphisms is a Cayley graph of that group), $G$ is a cubic Cayley graph of the virtually abelian group $\Z^2\rtimes V_4$, which is the situation of~\cite[Section~4.2]{GL20}. The generators corresponding to the three neighbours of $(0,+e_1)$ are the involutions $x\mapsto-x$, $x\mapsto-Sx$ and $x\mapsto-x+e_1$, the first two of which commute, so $G$ is a quotient of the graph of Example~\ref{ex:transitive}(3). The abelianization of this group is finite, because the $V_4$-coinvariants $\Z^2/(2\Z^2+(I-S)\Z^2)\cong\Z/2$ are finite, so it has no surjection onto $\Z$. Oriented towards decreasing $x+y$, the incoming ports at every vertex are $+e_1$ and $+e_2$, which are opposite, so Theorem~\ref{thm:opposite} gives $\mu(G)\ge\sqrt{1+\sqrt3}\approx1.653$. On the other hand the walks on $\Z^2$ with steps $+e_2,\pm e_1$ that never follow $+e_1$ by $-e_1$ or $-e_1$ by $+e_1$ are self-avoiding, and their number grows like $(1+\sqrt2)^n$ (transfer matrix with rows $(1,1,1),(1,1,0),(1,0,1)$), so $\mu(\Z^2)\ge1+\sqrt2$, and Lemma~\ref{lem:transitive} gives $\mu(G)\ge(2+2\sqrt2)^{1/3}\approx1.690$; with Jensen's bound $\mu(\Z^2)>2.625622$~\cite[Table~3]{Jen04} it gives $\mu(G)\ge1.738$. So for this graph $\mu(G)\ge\phi$ already follows from~\cite[Proposition~7.4(b)]{GL20}.
+\end{enumerate}
+\end{example}
+
+\begin{remark}\label{rem:z2}
+The program \texttt{code/z2\_example.py} checks on a box that the maps of Example~\ref{ex:transitive}(4) preserve the edge set and act freely, and counts SAWs of that graph up to length $20$; the ratio estimates $(\sigma_n/\sigma_{n-4})^{1/4}$ decrease from $1.862$ to $1.854$ for $16\le n\le20$ (\texttt{data/z2\_example.txt}). The constants $1.690$, $1.738$ and $1.89932$ of Example~\ref{ex:transitive} are computed in \texttt{code/algebra.py}; for the last one it solves both~\cite[(7.6)]{GL20} and the equation of~\cite[Theorem~7.3]{GL20} with $d=3$, $g=4$, which agree to $50$ digits.
+\end{remark}
+
+\section{Square strips}\label{sec:strips}
+
+Label the left ports of cell $i$ as $L_0(i),L_1(i)$ and its right ports as $R_0(i),R_1(i)$, so that cell $i$ is the $4$-cycle $(L_0,L_1,R_1,R_0)$ if it has type M and $(L_0,R_0,L_1,R_1)$ if it has type T, and each $R_a(i)$ is joined to one of $L_0(i+1),L_1(i+1)$. The relabellings $L_0\leftrightarrow L_1$ together with $R_0\leftrightarrow R_1$ in an M cell, and $L_0\leftrightarrow L_1$ alone or $R_0\leftrightarrow R_1$ alone in a T cell, are automorphisms of the cell; performing them cell by cell from cell $0$ outwards, every strip whose cells all have type M becomes the strip with $R_a(i)$ joined to $L_a(i+1)$, which is the ladder, and likewise every strip whose cells all have type T becomes a single graph. The latter is the twisted ladder of~\cite[Figure~5.2]{GL20}: there every quadrilateral is joined to each of its two neighbours through a pair of opposite vertices. The proof below does not use these normalizations.
+
+\begin{proof}[Proof of Theorem~\ref{thm:strips}]
+The function $f(x)=P_M(x)^mP_T(x)^t$ is continuous and strictly increasing on $(0,1]$, with $f(0+)=0$ and $f(1)=4^{p}>1$, so $r$ exists and is unique. Write $c_i\in\{M,T\}$ for the type of cell $i$ and $P_i=P_{c_i}$.
+
+\emph{Lower bound.} Orient both edges between $i$ and $i+1$ from $i$ to $i+1$. Every vertex has in-degree two, and the arrival ports are the left ports. From a left port of an M cell the exits are one adjacent and one opposite right port, of total weight $A+O=P_M$; from a left port of a T cell both right ports are adjacent, of total weight $2A=P_T$. Hence in the notation of Section~\ref{sec:lift}, started at a left port of cell $0$, $Z_k(x)=\prod_{i=0}^{k-1}P_i(x)$ exactly, and $Z_{jp}(r)=f(r)^j=1$ for all $j$. As in the proof of Theorem~\ref{thm:main}, $\sum_n\sigma_n x^n$ diverges at $x=r$, and $\mu(G)\ge1/r$.
+
+\emph{Upper bound.} Give $L_a(i)$ height $2i$ and $R_a(i)$ height $2i+1$. Each left port $L_a(i)$ has the neighbour across the cut, at height $2i-1$, and a right port of its cell, at height $2i+1$ (in an M cell $L_a$ is adjacent to one right port, in a T cell to both); each right port $R_a(i)$ has a left port of its cell at height $2i$ and its neighbour in cell $i+1$ at height $2i+2$. The group generated by $\tau$ acts freely and with $4p$ orbits, and changes all heights by $2p$; so (after subtracting the height of a root) the height function and $\langle\tau\rangle$ form a graph height function in the sense of~\cite[Definition~3.1]{GL18}, which is unimodular because all stabilizers are trivial. The graph $G$ is infinite, connected, quasi-transitive, locally finite and simple, so by the bridge theorem~\cite[Theorem~4.3]{GL18} the connective constant equals the bridge constant $\beta$, and by~\cite[Proposition~4.2]{GL18} the number $b_n(v)$ of $n$-step bridges from any vertex $v$ satisfies $b_n(v)^{1/n}\to\beta$. A bridge is a SAW $\pi=(\pi_0,\dots,\pi_n)$ with $h(\pi_0)<h(\pi_i)\le h(\pi_n)$ for $1\le i\le n$~\cite[(4.1)]{GL18}.
+
+Let $v=L_a(0)$ and let $\pi$ be a bridge from $v$ ending in cell $j$. All heights of $\pi$ lie in $(0,h(\pi_n)]$, so $\pi$ stays in cells $0,\dots,j$. For $0\le c<j$, the cut between cells $c$ and $c+1$ consists of two edges; $\pi$ starts on its left and ends on its right, so it crosses it an odd number of times, and at most twice since it uses each edge at most once. Hence it crosses every such cut exactly once, it occupies each cell during a single time interval, and in each cell $c$ with $0<c<j$ it follows one simple arc of the square from the left port at which it enters to the right port at which it leaves. These arcs, with the crossing edges that follow them, are exactly the ones counted by $P_c$ in the lower bound (an arc may pass through the other left port of the cell, whose height $2c$ exceeds $h(\pi_0)=0$). In cell $0$, $\pi$ cannot revisit height $0$, so it avoids $L_{1-a}(0)$; and in cell $j$ it follows a simple path from its entry port. Therefore the generating function of bridges from $v$ ending in cell $j\ge1$ is at most
+\[
+ F(x)\Big(\prod_{0<c<j}P_c(x)\Big)E(x),\qquad F=\max\{x^2+x^3,\,2x^2\},\quad E=\max\{1+2x+2x^2+x^3,\,1+2x+2x^3\},
+\]
+where $F$ bounds the weight of the path in cell $0$ with its crossing and $E$ the weight of the paths in cell $j$ (each maximum is taken over the two cell types, for $0<x<1$), and the bridges ending in cell $0$ contribute at most $1+2x+x^2$ (including the bridge of length $0$). (In fact equality holds with the factors of the actual cell types; see Remark~\ref{rem:strips-cert}.) Fix $0<x<r$. Then $f(x)<1$, and $\prod_{0<c<j}P_c(x)\le C(x)f(x)^{\lfloor(j-1)/p\rfloor}$ with $C(x)=\max\{1,P_M(x),P_T(x)\}^{p}$, because every block of $p$ consecutive cells contains $m$ cells of type M and $t$ of type T. Summing over $j$, the bridge generating function from $v$ converges at $x$. Hence $\limsup_nb_n(v)^{1/n}\le1/x$ for every $x<r$, so $\mu(G)=\beta\le1/r$.
+
+Finally, $P_M(1/\phi)=1$ and $P_T(1/\phi)=10-4\sqrt5>1$, so $f(1/\phi)>1$ and $r<1/\phi$ when $t\ge1$, while $r=1/\phi$ when $t=0$. For $m=0$, $p=t$ and $P_T(r)=1$ gives $\mu=\sqrt{1+\sqrt3}$ as in Section~\ref{sec:lift}.
+\end{proof}
+
+\begin{remark}\label{rem:strips-cert}
+For the bridge decomposition, the C program \texttt{code/strip\_count.c} counts bridges in strips by length and end cell, and \texttt{code/strip\_bridges.py} compares every coefficient up to length $36$ with the product formula, with the first-cell factor $x^2+x^3$ (M) or $2x^2$ (T) from a left port and $x$ from a right port, the last-cell factor $1+2x+2x^2+x^3$ (M) or $1+2x+2x^3$ (T), and $x+x^2$ (M) or $2x$ (T) for bridges ending in the starting cell. All coefficients agree, for every start port and every rotation of the words M, T, MT, TM, MMT, MTT, TTM, MMMT, MTMMT with several lane matchings (\texttt{data/strip\_bridges.tsv}). The roots $1/r$ for these words are computed in \texttt{code/algebra.py}; for example $1/r=1.634642784\ldots$ for MT, $1.628937338\ldots$ for MMT and $1.640529937\ldots$ for MTT. The program \texttt{code/strip\_saw.py} counts SAWs up to length $36$ from $L_0(0)$ (for MTT up to length $42$); the estimates $(\sigma_{36}/\sigma_{24})^{1/12}$ are $1.61804$, $1.65295$, $1.63471$, $1.62897$ and $1.64018$ for M, T, MT, MMT and MTT, against $1/r=1.61803$, $1.65289$, $1.63464$, $1.62894$ and $1.64053$ (\texttt{data/strip\_saw.tsv}); these ratio estimates oscillate (for MTT, $(\sigma_n/\sigma_{n-12})^{1/12}$ lies between $1.6396$ and $1.6419$ for $28\le n\le42$). These finite counts illustrate the formula; the proof does not use them. The program \texttt{code/check\_strips.py}, which compares the SAWs from a left port of cell $0$ that stay in cells $\ge0$ and stop on first entering cell $k$ ($k=4,7$) with the product $\prod_{i<k}P_i$, reproduces \texttt{data/strip\_counts.tsv}.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Girth four in general.} Is $\mu(G)\ge\phi$ for every vertex-transitive cubic graph $G$ of girth $4$? By~\cite[Lemma~7.6 and the proof of Theorem~7.2]{GL20} such a $G$ other than the ladder is a square replacement of a transitive quartic graph $H$, so the open case is that of $H$ containing a finite subgraph $F$ of minimum degree at least three; the best general bound is $12^{1/6}$~\cite[Theorem~7.2]{GL20}, improved by~\cite[Proposition~7.4(b)]{GL20} when $\mu(H)\ge\phi^3/2$ is known. The proof stops at Lemma~\ref{lem:orient}: in any acyclic orientation a sink of $F$ has in-degree at least three, an arrival there has at most one exit, of weight at most $A(1/\phi)\approx0.528$ at $1/\phi$, so Lemma~\ref{lem:lift}(3) fails at such vertices; compensating these losses by vertices of in-degree one (exit weight $2A+O\approx1.528$) would require control of the in-degrees along every directed path, which the hypothesis does not give; orientations with directed cycles lose self-avoidance in Lemma~\ref{lem:lift}(1).
+
+\item \emph{Is Theorem~\ref{thm:main} new for transitive graphs?} Let $H$ be a vertex-transitive, $2$-degenerate, $4$-regular graph that is not two-ended. Is $\mu(H)\ge\phi^3/2$? A positive answer would make the transitive case of Theorem~\ref{thm:main} a consequence of~\cite[Proposition~7.4(b)]{GL20} and~\cite[Theorem~1.3]{GW23}; a negative answer, for an $H$ admitting a transitive square replacement, would give graphs reached only by Theorem~\ref{thm:main}. The proof gives no information here, because the orientation of Lemma~\ref{lem:orient} yields only $2^n$ directed paths, that is $\mu(H)\ge2$, and for the doubled line, which is two-ended, $\mu=2$; the general bound $\sqrt3$ of~\cite[Theorem~4.1]{GL15} is weaker still. A second route would be~\cite[Theorem~3.1(c)]{GL20}: it is not known whether every quasi-transitive square replacement of a $2$-degenerate $H$ carries a function $h$ satisfying its conditions, for instance one obtained from the orientation of Lemma~\ref{lem:orient}. The proof of Theorem~\ref{thm:main} does not construct such an $h$, because Lemma~\ref{lem:lift} uses both arcs around each square and all exits, whereas those conditions concern a single chosen continuation at each vertex.
+
+\item \emph{Strict inequality.} Is $\mu(G)>\phi$ for every vertex-transitive $G$ satisfying the hypothesis of Theorem~\ref{thm:main} other than the ladder? For strips this follows from Theorem~\ref{thm:strips}, since a transitive strip has all cells of one type (if $G\ne\Lad$, automorphisms preserve squares and the pairs of ports joined to the same neighbouring cell, and a port has a square-neighbour on its own side exactly in an M cell) and is $\Lad$ or $\TL$. In general the proof stops at Lemma~\ref{lem:lift}(3), which is an equality at $1/\phi$ whenever each arrival has exactly one adjacent and one opposite exit, as for the lattice $[4,8,8]$ in Example~\ref{ex:transitive}(2), whose connective constant exceeds $\phi$; a strict bound needs either a positive density of arrivals with more favourable exits, which transitivity does not provide for a given orientation, or exponentially many SAWs that use incoming edges, which the lifting does not control.
+
+\item \emph{Longer cycles.} Let $d\ge5$, let $H$ be a vertex-transitive $d$-regular graph in which every nonempty finite subgraph has a vertex of degree at most $d-2$, and let $G$ be a vertex-transitive cubic graph obtained by replacing each vertex of $H$ by a $d$-cycle. Is $\mu(G)\ge\phi$? By~\cite[Proposition~7.4(b),(c)]{GL20}, whose proof does not depend on the cyclic orders, the answer is yes when $\mu(H)$ is large enough, for $d=5$ when $\mu(H)\ge\phi^2$; the orientation gives only $\mu(H)\ge2$. Lemma~\ref{lem:orient} and Lemma~\ref{lem:lift}(1),(2) carry over with out-degree at least two, but Lemma~\ref{lem:lift}(3) does not: an exit at distance $s$ along the cycle has weight $x^{s+1}+x^{d-s+1}$, and when the other incoming ports occupy the positions nearest to the arrival port the two remaining exits can both be far away; for $d=5$ their weight at $1/\phi$ is $2(\phi^{-3}+\phi^{-4})=2\phi^{-2}\approx0.764<1$.
+
+\item \emph{Virtually abelian Cayley graphs.} Is $\mu(G)\ge\phi$ for every cubic Cayley graph of an infinite, finitely generated, virtually abelian group? This is the question of~\cite[Section~4.2]{GL20}. The two-ended case is~\cite[Theorem~1.3]{GW23}, and the graph of Example~\ref{ex:transitive}(4) is covered by~\cite[Proposition~7.4(b)]{GL20}. The proof of Theorem~\ref{thm:main} needs every vertex to lie in a quadrilateral, through which a walk has two routes to each exit, and needs the quotient $H$ to be $2$-degenerate; for girth $3$ the quotient is cubic and Lemma~\ref{lem:lift}(3) has no analogue; for girth at least $5$ there is no such structure, and the walks of Section~\ref{sec:lift} have no analogue with local weight at least one at $1/\phi$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:lift-cert}, \ref{rem:z2} and~\ref{rem:strips-cert}, which check the identities and constants, certify the lifted walks, verify the bridge decomposition for square strips and count self-avoiding walks, are in the directory \texttt{code/} accompanying this paper, and their outputs are in the directory \texttt{data/}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:main}, \ref{thm:opposite} and~\ref{thm:strips} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the programs of the remarks. No proof assistant was used. The question is due to Grimmett and Li~\cite{GL15,GL20}; the connective constant of the twisted ladder, Proposition~7.4 and Lemma~7.6 of~\cite{GL20} and the bridge theorem~\cite{GL18} are due to Grimmett and Li, the two-ended case to Georgakopoulos and Wendland~\cite{GW23}, the ordering characterization of degeneracy to Lick and White~\cite{LW70}, the existence of the connective constant to Hammersley~\cite{Ham57}, and the lower bound for $\mu(\Z^2)$ quoted in Example~\ref{ex:transitive} to Jensen~\cite{Jen04}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AJ90}
+S.~E.~Alm and S.~Janson,
+\emph{Random self-avoiding walks on one-dimensional lattices},
+Comm.\ Statist.\ Stochastic Models \textbf{6} (1990), 169--212. \url{https://doi.org/10.1080/15326349908807144}
+
+\bibitem{GW23}
+A.~Georgakopoulos and A.~Wendland,
+\emph{A study of 2-ended graphs via harmonic functions},
+preprint, 2023, arXiv:2304.13317v1.
+
+\bibitem{GrantLi26}
+B.~Grant and Z.~Li,
+\emph{Self-avoiding walks on cubic graphs and local transformations},
+preprint, 2026, \url{https://arxiv.org/abs/2601.12571v2}.
+
+\bibitem{Gri26}
+G.~R.~Grimmett,
+\emph{Connective constants of Grigorchuk graphs},
+preprint, 2026, arXiv:2608.19349v2.
+
+\bibitem{GL14}
+G.~R.~Grimmett and Z.~Li,
+\emph{Strict inequalities for connective constants of transitive graphs},
+SIAM J.\ Discrete Math.\ \textbf{28} (2014), 1306--1333. \url{https://doi.org/10.1137/130906052}; numbering as in arXiv:1301.3091v2.
+
+\bibitem{GL15}
+G.~R.~Grimmett and Z.~Li,
+\emph{Bounds on connective constants of regular graphs},
+Combinatorica \textbf{35} (2015), 279--294. \url{https://doi.org/10.1007/s00493-014-3044-0}; theorem numbers as in arXiv:1210.6277v2.
+
+\bibitem{GL18}
+G.~R.~Grimmett and Z.~Li,
+\emph{Locality of connective constants},
+Discrete Math.\ \textbf{341} (2018), 3483--3497. \url{https://doi.org/10.1016/j.disc.2018.08.013}; numbering as in arXiv:1412.0150v5.
+
+\bibitem{GL19}
+G.~R.~Grimmett and Z.~Li,
+\emph{Self-avoiding walks and connective constants},
+in: Sojourns in Probability Theory and Statistical Physics III, Springer Proc.\ Math.\ Stat.\ \textbf{300}, Springer, 2019, 215--241. \url{https://doi.org/10.1007/978-981-15-0302-3_8}; numbering as in arXiv:1704.05884v1.
+
+\bibitem{GL20}
+G.~R.~Grimmett and Z.~Li,
+\emph{Cubic graphs and the golden mean},
+Discrete Math.\ \textbf{343} (2020), no.~1, 111638. \url{https://doi.org/10.1016/j.disc.2019.111638}; numbering as in arXiv:1610.00107v4.
+
+\bibitem{Ham57}
+J.~M.~Hammersley,
+\emph{Percolation processes II. The connective constant},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{53} (1957), 642--645. \url{https://doi.org/10.1017/S0305004100032692}
+
+\bibitem{Jen04}
+I.~Jensen,
+\emph{Improved lower bounds on the connective constants for two-dimensional self-avoiding walks},
+J.\ Phys.\ A \textbf{37} (2004), 11521--11529. \url{https://doi.org/10.1088/0305-4470/37/48/001}
+
+\bibitem{LW70}
+D.~R.~Lick and A.~T.~White,
+\emph{$k$-degenerate graphs},
+Canad.\ J.\ Math.\ \textbf{22} (1970), 1082--1096. \url{https://doi.org/10.4153/CJM-1970-125-1}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5 @@
+V4 x translations preserve the edge set on the box: True
+action is free (checked on a box): True
+orbit of port +1 under V4: ['+1', '+2', '-1', '-2']
+SAW counts c_n, n=0..20: [1, 3, 6, 12, 22, 42, 80, 152, 288, 548, 1020, 1916, 3556, 6656, 12372, 23068, 42748, 79480, 147124, 273148, 504748]
+ratio estimates (c_n/c_{n-4})^(1/4): [1.862, 1.8589, 1.857, 1.855, 1.8537]
